@@ -35,13 +35,12 @@ patch_grub_config() {
 
 patch_grub_config
 
-# Plant the seeds within the CHROOT environment for setting the HAOS version and downloading the image.
+# Add config files to the CHROOT environment for setting the bundled HAOS version and downloading the respective HAOS image.
 # Downloading the HAOS image for the live environment is handled by live hook 0110
 INCLUDES_CHROOT_PATH="config/includes.chroot"
-HAOS_IMG_DIR=$INCLUDES_CHROOT_PATH/$CFG_HAOS_IMG_DIR_CHROOT
+HAOS_IMG_DIR=$INCLUDES_CHROOT_PATH/haos-image
 mkdir -p $HAOS_IMG_DIR
-echo "$CFG_HAOS_VERSION" > $HAOS_IMG_DIR/version
-echo "$CFG_HAOS_IMG_FILENAME" > $HAOS_IMG_DIR/imagename
+echo "$HAOS_VERSION" > $HAOS_IMG_DIR/version
 
 
 args=(
@@ -53,7 +52,7 @@ args=(
 
 # ISO config
 --binary-images iso
---image-name "haos-installer-$CFG_HAOS_VERSION"
+--image-name "haos-installer-$HAOS_VERSION"
 --iso-application "home-assistant-os-installer"
 --iso-preparer "josephm101"
 --iso-publisher "josephm101"

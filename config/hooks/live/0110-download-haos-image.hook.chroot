@@ -1,6 +1,12 @@
 IMAGE_DIR=/haos-image
+
+if [ ! -e $IMAGE_DIR/version ] ; then
+    echo "No HAOS version specified; this may be a netinstall config."
+    echo "Skipping HAOS image download"
+fi
+
 HAOS_VERSION=$(cat $IMAGE_DIR/version)
-HAOS_IMG_NAME=$(cat $IMAGE_DIR/imagename)
+HAOS_IMG_NAME="haos.img.xz"  # This filename is defined at the top of install_haos.py
 
 HAOS_IMG_ABSOLUTE_PATH=$IMAGE_DIR/$HAOS_IMG_NAME
 
