@@ -1,9 +1,11 @@
 # hass-os-installer-iso
 ### The (unofficial) Home Assistant OS Installer!
 
-# Deprecated: Use the official installer
-Nabu Casa, the creators of Home Assistant, have released an official Home Assistant OS installer that is way better than what I've cooked up here. This project wasn't even finished lol.
-Go use the official installer: https://www.home-assistant.io/installation/installer/
+> [!WARNING]
+> ### Deprecated: Use the official installer
+> 
+> Nabu Casa, the creators of Home Assistant, have released an official Home Assistant OS installer that is way better than what I've cooked up here. This project wasn't even finished lol.
+> Go use the official installer: https://www.home-assistant.io/installation/installer/
 
 A simple live system based on `debian-bookworm` to quickly install Home Assistant OS onto `x86_64-generic` targets, including virtual machines and bare-metal systems like Intel NUCs.
 
